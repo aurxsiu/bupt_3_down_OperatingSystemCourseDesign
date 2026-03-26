@@ -418,6 +418,7 @@ get_pte(pde_t *pgdir, uintptr_t la, bool create)
     }
     return NULL;          // (8) return page table entry
 #endif
+    // la包含了页目录中对应索引位置和页表项中对应索引位置
     // 获取页目录(pageDirectory)中对应索引的entry
     pde_t *pdep = &pgdir[PDX(la)];
     if (!(*pdep & PTE_P)) // 该entry不可用(未记录页表地址或页表地址无效)
