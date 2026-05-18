@@ -195,6 +195,12 @@ check_result() {
         fail > /dev/null
         echo 'no $qemu_out'
     else
+        # 显示程序运行输出
+        echo "--- Program Output ---"
+        cat $qemu_out
+        echo "--- End Output ---"
+        echo ""
+
         check=$1
         shift
         $check "$@"
