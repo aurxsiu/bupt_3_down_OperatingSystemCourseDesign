@@ -5,7 +5,9 @@
 #include <atomic.h>
 #include <wait.h>
 
-typedef struct {
+// value指信号量,信号量不足,进入等待队列
+typedef struct
+{
     int value;
     wait_queue_t wait_queue;
 } semaphore_t;
@@ -16,4 +18,3 @@ void down(semaphore_t *sem);
 bool try_down(semaphore_t *sem);
 
 #endif /* !__KERN_SYNC_SEM_H__ */
-
